@@ -4,96 +4,156 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>北大麥香 線上點餐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root { --red:#c8102e; --red-d:#9e0c24; --yellow:#f6d34a; --cream:#fffaf0; --ink:#2b2118; --muted:#7a6d62; --line:#eadfce; --green:#1f8a4c; }
+  :root { --red:#c8102e; --red-d:#9e0c24; --red-l:#fff0f1; --yellow:#f6d34a; --cream:#fdf7ee; --paper:#ffffff; --ink:#2b2118; --muted:#8a7d71; --line:#efe5d6; --green:#1f8a4c;
+          --shadow:0 2px 0 rgba(43,33,24,.04), 0 6px 18px rgba(43,33,24,.07); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  body { margin:0; font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; background:var(--cream); color:var(--ink); padding-bottom:96px; }
-  button { font:inherit; cursor:pointer; }
-  header { background:var(--red); color:#fff; padding:16px 16px 12px; }
-  header h1 { margin:0; font-size:22px; letter-spacing:2px; }
-  header .sub { font-size:13px; opacity:.9; margin-top:2px; }
-  .cash { margin:10px 0 0; background:var(--yellow); color:var(--ink); border-radius:10px; padding:8px 12px; font-weight:700; font-size:15px; }
-  .banner { margin:12px; padding:12px; border-radius:10px; background:#fde8e8; color:var(--red-d); font-weight:700; text-align:center; }
-  .rest { margin:14px 12px; padding:22px 16px; border-radius:16px; background:#2b2a4a; color:#fff; text-align:center; display:none; }
-  .rest .moon { font-size:44px; }
-  .rest h2 { margin:4px 0 6px; font-size:26px; letter-spacing:4px; }
-  .rest .hrs { display:inline-block; margin-top:12px; background:#f6d34a; color:#2b2118; font-weight:800; border-radius:10px; padding:8px 14px; font-size:16px; }
-  .rest .next { margin-top:10px; font-size:15px; opacity:.9; }
-  body.resting .item { opacity:.5; }
-  body.resting #cartBar { display:none !important; }
+  body { margin:0; font-family:"Noto Sans TC",-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif; background:var(--cream); color:var(--ink); padding-bottom:110px; -webkit-font-smoothing:antialiased; }
+  button { font:inherit; cursor:pointer; color:inherit; }
+
+  /* ---------- 頁首 ---------- */
+  .hero { position:relative; overflow:hidden; color:#fff; padding:22px 20px 64px;
+          background:radial-gradient(circle at 15% 20%, #e2243f 0, #c8102e 45%, #a50c26 100%); border-radius:0 0 28px 28px; }
+  .hero::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.09) 2px, transparent 2.5px); background-size:18px 18px; }
+  .hero > * { position:relative; }
+  .hero .shop { color:#ffe39a; font-weight:700; letter-spacing:6px; font-size:15px; }
+  .hero h1 { margin:2px 0 0; font-size:38px; font-weight:900; letter-spacing:4px; text-shadow:0 3px 0 rgba(0,0,0,.15); }
+  .hero .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .hero .tags span { background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:4px 11px; font-size:13px; font-weight:500; }
+  .hero .art { position:absolute; right:-6px; top:14px; width:118px; height:118px; }
+  .info { position:relative; margin:-44px 14px 0; background:var(--paper); border-radius:18px; box-shadow:var(--shadow); padding:12px 14px; display:flex; gap:10px; align-items:center; }
+  .info .cashpill { flex:none; background:var(--yellow); color:#3a2a14; font-weight:900; border-radius:12px; padding:8px 10px; font-size:13px; line-height:1.25; text-align:center; }
+  .info .txt { font-size:13px; color:var(--muted); line-height:1.6; }
+  .info .txt b { color:var(--ink); }
+  .info a { color:var(--red); font-weight:700; text-decoration:none; }
+
+  .banner { margin:14px; padding:12px 14px; border-radius:14px; background:var(--red-l); color:var(--red-d); font-weight:700; text-align:center; }
   .demo { background:#eef3ff; color:#2a4aa0; font-weight:500; font-size:13px; }
-  nav { position:sticky; top:0; z-index:5; background:var(--cream); border-bottom:1px solid var(--line); display:flex; gap:8px; overflow-x:auto; padding:10px 12px; scrollbar-width:none; }
+  .rest { margin:16px 14px 6px; padding:24px 18px; border-radius:22px; color:#fff; text-align:center; display:none; position:relative; overflow:hidden;
+          background:linear-gradient(160deg,#34315e,#22203f); box-shadow:var(--shadow); }
+  .rest::before { content:'✦ · ✧ · ✦'; position:absolute; top:10px; left:0; right:0; opacity:.35; letter-spacing:10px; font-size:12px; }
+  .rest .moon { font-size:46px; }
+  .rest h2 { margin:2px 0 6px; font-size:28px; letter-spacing:8px; font-weight:900; }
+  .rest .hrs { display:inline-block; margin-top:12px; background:var(--yellow); color:#2b2118; font-weight:900; border-radius:12px; padding:9px 16px; font-size:15px; line-height:1.5; }
+  .rest .next { margin-top:10px; font-size:14px; opacity:.85; }
+  body.resting .item { filter:grayscale(.6); opacity:.55; }
+  body.resting #cartBar { display:none !important; }
+
+  /* ---------- 分類 ---------- */
+  nav { position:sticky; top:0; z-index:5; background:rgba(253,247,238,.94); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+        display:flex; gap:8px; overflow-x:auto; padding:12px 14px; margin-top:8px; scrollbar-width:none; }
   nav::-webkit-scrollbar { display:none; }
-  nav button { flex:none; border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 14px; font-size:15px; }
-  nav button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
-  section { padding:4px 12px 8px; scroll-margin-top:60px; }
-  section h2 { font-size:18px; margin:18px 4px 2px; }
-  section .note { font-size:13px; color:var(--muted); margin:0 4px 8px; }
-  .item { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; width:100%; text-align:left; }
-  .item .n { font-size:17px; font-weight:600; }
-  .item .d { font-size:13px; color:var(--muted); margin-top:2px; }
-  .item .p { font-weight:700; color:var(--red); white-space:nowrap; }
-  .item .cnt { background:var(--red); color:#fff; border-radius:999px; font-size:12px; padding:1px 8px; margin-left:6px; }
+  nav button { flex:none; border:0; background:var(--paper); border-radius:999px; padding:8px 14px; font-size:14px; font-weight:700; color:var(--muted); box-shadow:0 1px 3px rgba(43,33,24,.08); }
+  nav button.on { background:var(--red); color:#fff; box-shadow:0 4px 12px rgba(200,16,46,.3); }
+  section { padding:6px 14px 4px; scroll-margin-top:64px; }
+  section .head { display:flex; align-items:center; gap:10px; margin:18px 2px 4px; }
+  section .head .ic { width:38px; height:38px; border-radius:12px; background:var(--paper); box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; font-size:21px; }
+  section h2 { font-size:20px; margin:0; font-weight:900; }
+  section .note { font-size:13px; color:var(--muted); margin:4px 2px 4px; background:#fff6dc; border-radius:10px; padding:6px 10px; display:inline-block; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .list { display:flex; flex-direction:column; gap:10px; margin-top:10px; }
+
+  /* ---------- 品項卡片 ---------- */
+  .item { position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:10px; background:var(--paper); border:0; border-radius:16px; padding:14px 14px 12px; text-align:left; box-shadow:var(--shadow); min-height:96px; transition:transform .1s; }
+  .item:active { transform:scale(.97); }
+  .list .item { flex-direction:row; align-items:center; min-height:0; }
+  .item .n { font-size:16px; font-weight:700; line-height:1.35; }
+  .item .d { font-size:12.5px; color:var(--muted); margin-top:3px; line-height:1.5; }
+  .item .bot { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .item .p { font-weight:900; color:var(--red); white-space:nowrap; font-size:16px; }
+  .item .p small { font-size:11px; font-weight:500; color:var(--muted); margin-left:2px; }
+  .item .add { flex:none; width:30px; height:30px; border-radius:50%; background:var(--red); color:#fff; display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:500; line-height:1; box-shadow:0 3px 8px rgba(200,16,46,.3); }
+  .item .cnt { position:absolute; top:-6px; right:-6px; min-width:24px; height:24px; padding:0 6px; border-radius:999px; background:var(--yellow); color:#3a2a14; font-weight:900; font-size:13px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 6px rgba(0,0,0,.15); }
   .item.sold { opacity:.45; pointer-events:none; }
-  .item.sold .p::after { content:' 售完'; color:var(--muted); }
-  .bar { position:fixed; left:0; right:0; bottom:0; padding:12px 12px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(transparent, var(--cream) 30%); z-index:10; }
-  .bar button, .primary { width:100%; border:0; border-radius:14px; background:var(--red); color:#fff; font-size:18px; font-weight:700; padding:15px; display:flex; justify-content:space-between; align-items:center; }
-  .primary { justify-content:center; }
-  .primary:disabled { background:#bbb; }
-  .mask { position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:20; display:none; }
-  .sheet { position:fixed; left:0; right:0; bottom:0; max-height:90vh; overflow-y:auto; background:#fff; border-radius:18px 18px 0 0; z-index:21; padding:18px 16px calc(16px + env(safe-area-inset-bottom)); display:none; max-width:640px; margin:0 auto; }
+  .item.sold .add { background:#bbb; box-shadow:none; }
+  .item.sold .p::after { content:'今日售完'; color:var(--muted); font-size:12px; margin-left:4px; }
+
+  /* ---------- 購物車列 ---------- */
+  .bar { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(14px + env(safe-area-inset-bottom)); z-index:10; background:linear-gradient(transparent, var(--cream) 35%); }
+  .bar button { width:100%; max-width:600px; margin:0 auto; border:0; border-radius:18px; background:var(--ink); color:#fff; font-size:17px; font-weight:700; padding:10px 10px 10px 18px; display:flex; justify-content:space-between; align-items:center; box-shadow:0 8px 22px rgba(43,33,24,.3); }
+  .bar button span:last-child { background:var(--red); border-radius:13px; padding:9px 16px; }
+  .primary { width:100%; border:0; border-radius:16px; background:var(--red); color:#fff; font-size:18px; font-weight:900; padding:15px; display:flex; justify-content:center; align-items:center; box-shadow:0 6px 16px rgba(200,16,46,.3); letter-spacing:1px; }
+  .primary:disabled { background:#bbb; box-shadow:none; }
+
+  /* ---------- 彈出視窗 ---------- */
+  .mask { position:fixed; inset:0; background:rgba(30,20,12,.45); z-index:20; display:none; }
+  .sheet { position:fixed; left:0; right:0; bottom:0; max-height:90vh; overflow-y:auto; background:var(--paper); border-radius:26px 26px 0 0; z-index:21; padding:26px 18px calc(18px + env(safe-area-inset-bottom)); display:none; max-width:640px; margin:0 auto; }
+  .sheet::before { content:''; position:absolute; top:9px; left:50%; width:42px; height:5px; margin-left:-21px; border-radius:9px; background:#e4dacb; }
   .open .mask, .open .sheet { display:block; }
-  .sheet h3 { margin:0 30px 4px 0; font-size:21px; }
-  .close { position:absolute; right:12px; top:12px; border:0; background:#f2ece4; border-radius:50%; width:34px; height:34px; font-size:18px; }
-  .grp { margin:16px 0 6px; font-weight:700; }
-  .grp small { font-weight:400; color:var(--muted); margin-left:6px; }
-  .grp .req { color:var(--red); font-size:12px; margin-left:6px; }
+  .open .sheet { animation:up .22s ease-out; }
+  @keyframes up { from { transform:translateY(40px); opacity:.6; } }
+  .sheet h3 { margin:0 36px 4px 0; font-size:22px; font-weight:900; }
+  .close { position:absolute; right:14px; top:16px; border:0; background:#f4ede3; border-radius:50%; width:34px; height:34px; font-size:16px; }
+  .grp { margin:18px 0 8px; font-weight:900; font-size:15px; display:flex; align-items:center; }
+  .grp small { font-weight:500; color:var(--muted); margin-left:6px; }
+  .grp .req { color:var(--red); background:var(--red-l); font-size:11px; padding:2px 7px; border-radius:999px; margin-left:8px; font-weight:700; }
   .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { border:1.5px solid var(--line); background:#fff; border-radius:10px; padding:9px 14px; font-size:16px; }
-  .chip.on { border-color:var(--red); background:#fff1f1; color:var(--red-d); font-weight:700; }
-  .qty { display:flex; align-items:center; gap:16px; margin:20px 0 14px; justify-content:center; }
-  .qty button { width:42px; height:42px; border-radius:50%; border:1.5px solid var(--line); background:#fff; font-size:22px; }
-  .qty span { font-size:22px; font-weight:700; min-width:30px; text-align:center; }
-  .cart-line { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--line); }
-  .cart-line .t { flex:1; font-size:15px; }
-  .cart-line .mini { display:flex; align-items:center; gap:8px; }
-  .cart-line .mini button { width:30px; height:30px; border-radius:50%; border:1px solid var(--line); background:#fff; }
-  .total { display:flex; justify-content:space-between; font-size:19px; font-weight:800; margin:12px 0; }
+  .chip { border:1.5px solid var(--line); background:#fffdf9; border-radius:12px; padding:9px 14px; font-size:15px; font-weight:500; }
+  .chip.on { border-color:var(--red); background:var(--red-l); color:var(--red-d); font-weight:700; box-shadow:0 0 0 2px rgba(200,16,46,.12); }
+  .qty { display:flex; align-items:center; gap:18px; margin:22px 0 14px; justify-content:center; }
+  .qty button { width:44px; height:44px; border-radius:50%; border:0; background:#f4ede3; font-size:22px; font-weight:700; }
+  .qty span { font-size:24px; font-weight:900; min-width:30px; text-align:center; }
+  .cart-line { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:12px 0; border-bottom:1px dashed var(--line); }
+  .cart-line .t { flex:1; font-size:15px; font-weight:500; }
+  .cart-line .mini { display:flex; align-items:center; gap:10px; }
+  .cart-line .mini button { width:30px; height:30px; border-radius:50%; border:0; background:#f4ede3; font-weight:700; }
+  .total { display:flex; justify-content:space-between; font-size:20px; font-weight:900; margin:14px 0 6px; }
+  .total span:last-child { color:var(--red); }
   .types { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .types .chip { padding:16px 8px; font-size:18px; text-align:center; }
-  label.f { display:block; margin-top:14px; font-weight:700; }
-  input, select, textarea { width:100%; font:inherit; font-size:16px; padding:11px 12px; border:1.5px solid var(--line); border-radius:10px; margin-top:6px; background:#fff; }
+  .types .chip { padding:16px 8px; font-size:17px; text-align:center; border-radius:16px; }
+  label.f { display:block; margin-top:16px; font-weight:900; font-size:15px; }
+  input, select, textarea { width:100%; font:inherit; font-size:16px; padding:12px 13px; border:1.5px solid var(--line); border-radius:12px; margin-top:7px; background:#fffdf9; font-weight:400; }
+  input:focus, select:focus, textarea:focus { outline:none; border-color:var(--red); }
   textarea { min-height:64px; resize:vertical; }
-  .cashbox { margin:16px 0; padding:12px; border:2px dashed var(--red); border-radius:12px; color:var(--red-d); font-weight:700; text-align:center; }
-  .err { color:var(--red); font-size:14px; min-height:20px; margin-top:6px; text-align:center; }
-  #done { display:none; padding:20px 16px; text-align:center; }
-  #done .code { font-size:64px; font-weight:900; color:var(--red); margin:10px 0 0; letter-spacing:2px; }
-  #done .steps { display:flex; justify-content:space-between; margin:22px 0; position:relative; }
-  #done .steps div { flex:1; font-size:14px; color:var(--muted); }
-  #done .steps div b { display:block; width:28px; height:28px; border-radius:50%; background:#e6ddd1; margin:0 auto 6px; line-height:28px; color:#fff; }
+  .cashbox { margin:18px 0; padding:12px; border:2px dashed var(--red); border-radius:14px; color:var(--red-d); font-weight:900; text-align:center; background:var(--red-l); }
+  .err { color:var(--red); font-size:14px; min-height:20px; margin-top:6px; text-align:center; font-weight:700; }
+  .who { display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding:12px 14px; border-radius:14px; background:#fff8ea; }
+  .who button { border:0; background:none; color:var(--red); font-weight:700; font-size:15px; }
+
+  /* ---------- 完成畫面（取餐單） ---------- */
+  #done { display:none; padding:22px 16px 30px; text-align:center; max-width:520px; margin:0 auto; }
+  .ticket { background:var(--paper); border-radius:22px; box-shadow:var(--shadow); padding:22px 18px; position:relative; }
+  .ticket .lbl { color:var(--muted); font-weight:700; letter-spacing:2px; font-size:14px; }
+  #done .code { font-size:64px; font-weight:900; color:var(--red); margin:4px 0 2px; letter-spacing:2px; line-height:1.1; }
+  .ticket .cut { margin:18px -18px; border-top:2px dashed var(--line); position:relative; }
+  .ticket .cut::before, .ticket .cut::after { content:''; position:absolute; top:-12px; width:22px; height:22px; border-radius:50%; background:var(--cream); }
+  .ticket .cut::before { left:-11px; } .ticket .cut::after { right:-11px; }
+  #done .steps { display:flex; justify-content:space-between; margin:18px 0 4px; position:relative; }
+  #done .steps::before { content:''; position:absolute; top:14px; left:16%; right:16%; height:3px; background:#eee4d6; }
+  #done .steps div { flex:1; font-size:13px; color:var(--muted); position:relative; }
+  #done .steps div b { display:block; width:30px; height:30px; border-radius:50%; background:#e6ddd1; margin:0 auto 6px; line-height:30px; color:#fff; }
   #done .steps div.on { color:var(--ink); font-weight:700; }
   #done .steps div.on b { background:var(--green); }
-  #done .cancelled { display:none; background:#fde8e8; border:2px solid var(--red); color:var(--red-d); border-radius:12px; padding:16px; margin:18px 0; }
-  #done .cancelled b { display:block; font-size:22px; margin-bottom:6px; }
-  #done.is-cancel .code { color:#b9aea3; text-decoration:line-through; }
+  #done .ready { background:var(--green); color:#fff; border-radius:14px; padding:14px; font-size:20px; font-weight:900; display:none; margin-top:14px; }
+  #done .cancelled { display:none; background:var(--red-l); border:2px solid var(--red); color:var(--red-d); border-radius:14px; padding:16px; margin:16px 0 0; }
+  #done .cancelled b { display:block; font-size:21px; margin-bottom:6px; }
+  #done.is-cancel .code { color:#c9bfb4; text-decoration:line-through; }
   #done.is-cancel .steps, #done.is-cancel .cashbox { display:none; }
   #done.is-cancel .cancelled { display:block; }
-  #done .ready { background:var(--green); color:#fff; border-radius:12px; padding:14px; font-size:20px; font-weight:800; display:none; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; text-align:left; margin-top:14px; }
-  .ghost { background:#fff; color:var(--ink); border:1.5px solid var(--line); border-radius:14px; padding:13px; width:100%; font-size:16px; margin-top:12px; }
-  .who { display:flex; justify-content:space-between; align-items:center; margin-top:14px; padding:12px 14px; border:1.5px solid var(--line); border-radius:12px; background:#fffdf8; }
-  .who button { border:0; background:none; color:var(--red); font-weight:700; font-size:15px; }
-  .lastorder { margin:12px; }
-  .lastorder button { width:100%; border:2px solid var(--green); color:var(--green); background:#fff; border-radius:12px; padding:12px; font-weight:700; font-size:16px; }
+  .card { text-align:left; font-size:15px; line-height:1.8; }
+  .ghost { background:var(--paper); color:var(--ink); border:0; box-shadow:var(--shadow); border-radius:16px; padding:14px; width:100%; font-size:16px; font-weight:700; margin-top:14px; }
+  .lastorder { margin:14px 14px 0; }
+  .lastorder button { width:100%; border:0; background:#e9f6ee; color:var(--green); border-radius:14px; padding:12px; font-weight:900; font-size:15px; }
 </style>
 </head>
 <body>
 <div id="menuView">
-  <header>
-    <h1 id="shopName">北大麥香</h1>
-    <div class="sub">線上點餐・到店取餐 <span id="shopInfo"></span></div>
-    <div class="cash">💵 本店只收現金，請於取餐時付款</div>
+  <header class="hero">
+    <svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="58" cy="58" r="50" fill="#fff8e7"/><circle cx="58" cy="58" r="40" fill="none" stroke="#f1dfb8" stroke-width="3"/>
+      <path d="M30 56c-4-20 16-32 32-29 22 2 32 16 28 34-3 19-24 28-42 23-15-4-16-14-18-28z" fill="#fff" stroke="#f0e4cc" stroke-width="1.5"/>
+      <circle cx="60" cy="52" r="14" fill="#ffb81c"/><circle cx="55" cy="47" r="4" fill="#ffd879"/>
+    </svg>
+    <div class="shop" id="shopName">北大麥香</div>
+    <h1>線上點餐</h1>
+    <div class="tags"><span>🛍️ 外帶自取</span><span>🍽️ 內用</span><span>⏱️ 做好就能取</span></div>
   </header>
+  <div class="info">
+    <div class="cashpill">💵<br>只收現金</div>
+    <div class="txt"><b>取餐時於櫃台付款</b><br><span id="shopInfo"></span></div>
+  </div>
   <div id="demoNote" class="banner demo" style="display:none">試用模式：訂單只存在這支手機／電腦，還沒有連到店家。</div>
   <div id="rest" class="rest">
     <div class="moon">🌙</div>
@@ -111,9 +171,10 @@
 </div>
 
 <div id="done">
-  <div style="color:var(--muted)">你的取餐編號</div>
+  <div class="ticket">
+  <div class="lbl">你的取餐編號</div>
   <div class="code" id="dCode"></div>
-  <div id="dType" style="font-size:16px"></div>
+  <div id="dType" style="font-size:15px;color:var(--muted)"></div>
   <div class="steps" id="dSteps">
     <div data-s="new"><b>1</b>已收到</div>
     <div data-s="cooking"><b>2</b>製作中</div>
@@ -122,8 +183,10 @@
   <div class="cancelled" id="dCancel"><b>❌ 這筆訂單已被店家取消</b><div id="dReason" style="font-weight:800;font-size:17px;margin-bottom:6px"></div>不用到店取餐，也不需要付款。<br>如有疑問請來電 <a id="dTel"></a></div>
   <div class="ready" id="dReady">🎉 餐點好了！請到櫃台取餐</div>
   <div class="cashbox" id="dCash"></div>
+  <div class="cut"></div>
   <div class="card" id="dItems"></div>
-  <div style="color:var(--muted);font-size:13px;margin-top:12px">這個畫面會自動更新進度，也可以截圖保存編號。</div>
+  </div>
+  <div style="color:var(--muted);font-size:13px;margin-top:14px">這個畫面會自動更新進度，也可以截圖保存編號。</div>
   <button class="ghost" onclick="backToMenu()">回到菜單</button>
 </div>
 
@@ -194,19 +257,27 @@ if (API.demo) document.getElementById('demoNote').style.display = '';
 function money(n) { return '$' + n; }
 
 // ---------- 菜單 ----------
+const CAT_ICON = { '套餐': '🍱', '漢堡・吐司・蛋餅': '🍔', '果醬類': '🍞', '蔥抓餅': '🫓', '其他餐點': '🍳', '飲料': '🧋' };
 function renderMenu() {
   const nav = document.getElementById('nav'), box = document.getElementById('sections');
   nav.innerHTML = MENU.map((c, i) => `<button onclick="goCat(${i})" data-c="${i}">${esc(c.cat)}</button>`).join('');
-  box.innerHTML = MENU.map((c, ci) => `
-    <section id="cat${ci}"><h2>${esc(c.cat)}</h2>${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}
+  box.innerHTML = MENU.map((c, ci) => {
+    const hasDesc = c.items.some(it => it.desc);
+    return `<section id="cat${ci}">
+      <div class="head"><div class="ic">${CAT_ICON[c.cat] || '🍽️'}</div><h2>${esc(c.cat)}</h2></div>
+      ${c.note ? `<div class="note">${esc(c.note)}</div>` : ''}
+      <div class="${hasDesc ? 'list' : 'grid'}">
       ${c.items.map(it => {
         const sold = state.soldOut.includes(it.id);
         const n = cart.filter(l => l.id === it.id).reduce((a, l) => a + l.qty, 0);
+        const price = `<div class="p">${money(itemMinPrice(it))}${itemHasPriceRange(it) ? '<small>起</small>' : ''}</div>`;
         return `<button class="item ${sold ? 'sold' : ''}" onclick="openItem('${it.id}')">
-          <div><div class="n">${esc(it.name)}${n ? `<span class="cnt">${n}</span>` : ''}</div>${it.desc ? `<div class="d">${esc(it.desc)}</div>` : ''}</div>
-          <div class="p">${money(itemMinPrice(it))}${itemHasPriceRange(it) ? ' 起' : ''}</div></button>`;
+          ${n ? `<span class="cnt">${n}</span>` : ''}
+          <div style="flex:1"><div class="n">${esc(it.name)}</div>${it.desc ? `<div class="d">${esc(it.desc)}</div>` : ''}${hasDesc ? `<div style="margin-top:6px">${price}</div>` : ''}</div>
+          <div class="bot">${hasDesc ? '' : price}<span class="add">＋</span></div></button>`;
       }).join('')}
-    </section>`).join('');
+      </div></section>`;
+  }).join('');
   renderCartBar();
 }
 function goCat(i) { document.getElementById('cat' + i).scrollIntoView({ behavior: 'smooth' }); }
@@ -535,7 +606,7 @@ async function initLiff() {
 
 (async () => {
   renderMenu();
-  document.getElementById('shopInfo').textContent = '・☎ ' + CONFIG.PHONE;
+  document.getElementById('shopInfo').innerHTML = `📍 ${esc(CONFIG.ADDRESS)}<br>☎ <a href="tel:${esc(CONFIG.PHONE)}">${esc(CONFIG.PHONE)}</a>`;
   document.getElementById('lastOrder').style.display = lastOrderId() ? '' : 'none';
   await Promise.all([initLiff(), loadState()]);
   const qOrder = new URLSearchParams(location.search).get('order')
