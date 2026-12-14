@@ -56,7 +56,7 @@ const DemoBackend = {
     switch (r.action) {
       case 'getState': {
         const h = s.hours || this.defHours(), inH = this.inHours(h);
-        return { ok: true, open: s.open && inH, closedReason: !s.open ? 'manual' : (!inH ? 'hours' : ''),
+        return { ok: true, open: s.open && inH, closedReason: !inH ? 'hours' : (!s.open ? 'manual' : ''),
           hoursText: this.hoursText(h), hours: h, soldOut: s.soldOut };
       }
       case 'placeOrder': {

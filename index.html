@@ -507,7 +507,8 @@ function nextOpenText(h) {
 }
 async function loadState() {
   try { state = await API.call('getState'); } catch (e) { console.warn(e); }
-  const resting = !state.open && state.closedReason === 'hours';
+  // 非營業時間優先顯示「休息中」（就算店家也按了暫停）
+  const resting = !state.open && (state.closedReason === 'hours' || (!!state.hours && !DemoBackend.inHours(state.hours)));
   const cl = document.getElementById('closed');
   cl.style.display = state.open || resting ? 'none' : '';
   cl.textContent = '⏸ 店家目前暫停線上點餐，請稍後再試或來電訂購 📞 ' + CONFIG.PHONE;
